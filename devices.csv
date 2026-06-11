@@ -1,0 +1,4 @@
+name,ip,username,password,secret
+Core_Router,192.168.1.1,admin,cisco123,cisco123
+Dist_Switch,192.168.1.2,admin,cisco123,cisco123
+Access_Switch,192.168.1.3,admin,cisco123,cisco123
