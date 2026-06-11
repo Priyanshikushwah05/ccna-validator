@@ -1,118 +1,196 @@
 # CCNA Network Configuration Validator & Topology Mapper
 
-[![Python Version](https://img.shields.io/badge/python-3.14%2B-blue.svg)](https://python.org)
-[![Netmiko](https://img.shields.io/badge/netmiko-4.3.0-green.svg)](https://github.com/ktbyers/netmiko)
-[![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
+A Python-based network automation project that connects to Cisco devices via SSH, validates essential CCNA configuration best practices, and generates compliance reports. The project demonstrates practical networking knowledge combined with Python automation skills.
 
-##  Project Overview
+---
 
-A Python-based network automation tool that connects to Cisco devices via SSH, validates CCNA best practices, and generates professional compliance reports. Perfect for network engineers studying for CCNA or managing small to medium networks.
+## Overview
 
-### What This Tool Does:
--  Connects to live Cisco routers/switches over SSH
--  Validates CCNA-level configuration best practices
--  Generates HTML reports with pass/fail scoring
--  Creates ASCII network topology diagrams
--  Supports CSV-based device inventory
+Network administrators often spend significant time manually checking device configurations to ensure security and compliance. This project automates that process by connecting to Cisco routers and switches, validating key configuration standards, and generating easy-to-understand reports.
 
-### Why I Built This:
-As a CCNA candidate/network engineer, I needed to:
-- Automate manual configuration audits across multiple devices
-- Ensure consistent security standards (SSH, enable secret)
-- Track compliance without logging into each device manually
-- Build a portfolio project demonstrating Python + Networking skills
+The tool is designed as a practical networking automation project for CCNA students, aspiring Network Engineers, and IT professionals.
 
-##  Features
+---
 
-| Feature | Description |
-|---------|-------------|
-| **Multi-Device Support** | Scan unlimited devices from CSV inventory |
-| **SSH Automation** | Netmiko-based secure connections |
-| **CCNA Validation** | Checks: hostname, enable secret, SSH config, interface descriptions |
-| **HTML Reports** | Professional formatted reports with scoring |
-| **ASCII Topology** | Visual network diagram in console |
-| **Test Mode** | Demo mode without real devices |
-| **Error Handling** | Graceful failure with detailed messages |
+## Features
 
-##  Validation Checks Performed
+- Connects to Cisco devices using SSH
+- Supports multiple devices through CSV inventory
+- Validates common CCNA configuration standards
+- Generates compliance scores and reports
+- Creates simple network topology mappings
+- Provides detailed validation results
+- Includes test mode for demonstrations and learning
+- Handles connection and configuration errors gracefully
 
-| Check | CCNA Best Practice | Why It Matters |
-|-------|-------------------|----------------|
-| **Hostname** | Unique device identifier | Prevents configuration confusion |
-| **Enable Secret** | Type 5 encrypted password | More secure than enable password |
-| **SSH Transport** | `transport input ssh` | Prevents insecure telnet access |
-| **Interface Descriptions** | Documented connections | Helps troubleshooting |
-| **CDP/LLDP** | Neighbor discovery | Aids network mapping |
+---
 
-##  Technology Stack
-┌─────────────────────────────────────────────────────┐
-│ Your Computer │
-├─────────────────────────────────────────────────────┤
-│ Python 3.14+ │
-│ ├── Netmiko (SSH automation) │
-│ ├── CSV (device inventory) │
-│ └── HTML/CSS (report generation) │
-├─────────────────────────────────────────────────────┤
-│ SSH (Port 22) │
-└─────────────────┬───────────────────────────────────┘
+## Configuration Checks
+
+The validator performs the following checks:
+
+### Security Checks
+- Enable Secret Configuration
+- SSH Configuration
+- Telnet Access Restrictions
+
+### Device Management Checks
+- Hostname Configuration
+- Interface Descriptions
+- CDP/LLDP Discovery Settings
+
+### Network Documentation Checks
+- Interface Documentation
+- Neighbor Discovery Information
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Core Programming Language |
+| Netmiko | SSH Network Automation |
+| Cisco IOS | Network Devices |
+| CSV | Device Inventory Management |
+| HTML/CSS | Report Generation |
+
+---
+
+## Project Structure
+
+```text
+ccna-network-validator/
 │
-┌─────────────┼─────────────┐
-▼ ▼ ▼
-┌───────┐ ┌───────┐ ┌───────┐
-│Router │ │Switch │ │Firewall│
-│Cisco │ │Cisco │ │Cisco │
-└───────┘ └───────┘ └───────┘
+├── validator.py
+├── devices.csv
+├── reports/
+├── topology/
+├── templates/
+└── README.md
+```
 
-text
+---
 
-##  Installation
+## Installation
 
-### Prerequisites
-- Windows 10/11, Linux, or macOS
-- Python 3.8 or higher
-- Network access to Cisco devices (SSH enabled)
-- Cisco devices with SSH configured
-
-### Step 1: Install Python Dependencies
+### 1. Clone the Repository
 
 ```bash
-# Install required package
+git clone https://github.com/Priyanshikushwah05/ccna-network-validator.git
+cd ccna-network-validator
+```
+
+### 2. Install Dependencies
+
+```bash
 pip install netmiko
+```
 
-# Verify installation
-python -c "import netmiko; print('Netmiko OK')"
+### 3. Verify Installation
 
-### Sample output
-============================================================
-CCNA Network Configuration Validator & Topology Mapper
-Python 3.14.3
-============================================================
+```bash
+python -c "import netmiko; print('Netmiko Installed Successfully')"
+```
 
-[>] Validating Core_Router...
-    Score: 100%
+---
 
-[>] Validating Distribution_Switch...
-    Score: 75%
+## Usage
 
-============================================================
-CCNA VALIDATION REPORT
-============================================================
+### Configure Device Inventory
 
-[DEVICE] Core_Router (192.168.1.1)
-   Score: 100% (4/4 checks)
-   [V] Hostname: Core_Router
-   [V] Enable Secret: Encrypted
-   [V] SSH: Telnet disabled
-   [V] Descriptions: 6 interfaces
+Create a `devices.csv` file:
 
-============================================================
-SUMMARY: 2 devices | Average Score: 87.5%
-============================================================
+```csv
+ip,device_type,username,password
+192.168.1.1,cisco_ios,admin,password
+192.168.1.2,cisco_ios,admin,password
+```
 
-##  Author
+### Run the Validator
 
-**Priyanshi Kushwah**
+```bash
+python validator.py
+```
+
+---
+
+## Sample Output
+
+```text
+=================================================
+CCNA Network Configuration Validator
+=================================================
+
+Validating Core_Router...
+
+Score: 100%
+
+✓ Hostname Configured
+✓ Enable Secret Encrypted
+✓ SSH Enabled
+✓ Interface Descriptions Present
+
+=================================================
+SUMMARY
+=================================================
+
+Devices Scanned: 2
+Average Compliance Score: 87.5%
+```
+
+---
+
+## Skills Demonstrated
+
+This project showcases:
+
+- Network Automation
+- Cisco Device Management
+- SSH Connectivity
+- Python Programming
+- CCNA Concepts
+- Network Security Validation
+- Report Generation
+- Troubleshooting & Error Handling
+
+---
+
+## Learning Outcomes
+
+Through this project, I gained hands-on experience with:
+
+- Automating network administration tasks
+- Working with Cisco device configurations
+- Building scalable Python scripts
+- Implementing SSH-based device communication
+- Generating automated compliance reports
+
+---
+
+## Future Enhancements
+
+- Web Dashboard
+- PDF Report Generation
+- SNMP Monitoring
+- Multi-Vendor Device Support
+- Network Visualization Graphs
+- Email Report Notifications
+
+---
+
+## Author
+
+### Priyanshi Kushwah
 
 ECE Student | CCNA Aspirant | Networking & Cloud Enthusiast
 
-- GitHub: https://github.com/Priyanshikushwah05
+GitHub: https://github.com/Priyanshikushwah05
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+
+Feel free to use, modify, and distribute this project for educational purposes.
